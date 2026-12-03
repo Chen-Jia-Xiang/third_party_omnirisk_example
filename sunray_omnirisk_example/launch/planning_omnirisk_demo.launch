@@ -1,0 +1,10 @@
+<launch>
+  <arg name="python_executable" default="python3"/>
+  <arg name="enable_rviz" default="false"/><arg name="require_cuda" default="true"/>
+  <arg name="cloud_topic" default="/uav1/omnirisk/input/cloud"/>
+  <include file="$(find sunray_omnirisk_example)/launch/common.launch">
+    <arg name="python_executable" value="$(arg python_executable)"/>
+    <arg name="require_cuda" value="$(arg require_cuda)"/><arg name="cloud_topic" value="$(arg cloud_topic)"/>
+  </include>
+  <node if="$(arg enable_rviz)" pkg="rviz" type="rviz" name="omnirisk_rviz" args="-d $(find sunray_omnirisk_example)/config/omnirisk.rviz"/>
+</launch>

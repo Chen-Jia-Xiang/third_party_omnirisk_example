@@ -1,0 +1,38 @@
+<launch>
+  <arg name="runtime_overrides" default=""/>
+  <!-- Required calibrated extrinsics: lidar coordinates -> mocap body coordinates. -->
+  <arg name="sensor_offset"/>
+  <arg name="sensor_rotation_deg"/>
+  <arg name="sensor_frame" default="livox_frame_level"/>
+  <arg name="cloud_topic" default="/uav1/livox/lidar_aligned"/>
+  <arg name="cloud_input_type" default="livox"/>
+  <arg name="point_stride" default="2"/>
+  <arg name="odom_topic" default="/uav1/sunray/localization/local_odom_measured"/>
+  <arg name="python_executable"/>
+  <arg name="flight_mode" default="nav"/>
+  <arg name="use_tensorrt" default="1"/>
+  <arg name="weight_path" default="$(eval find('sunray_omnirisk_example') + '/models/' + ('tensorrt/omnirisk_trt.pth' if int(arg('use_tensorrt')) == 1 else 'checkpoints/run_1/epoch60.pth'))"/>
+  <arg name="enable_control" default="false"/>
+  <include file="$(find sunray_omnirisk_example)/launch/common.launch">
+    <arg name="runtime_overrides" value="$(arg runtime_overrides)"/>
+    <arg name="use_tensorrt" value="$(arg use_tensorrt)"/>
+    <arg name="weight_path" value="$(arg weight_path)"/>
+    <arg name="python_executable" value="$(arg python_executable)"/>
+    <arg name="flight_mode" value="$(arg flight_mode)"/>
+    <arg name="enable_control" value="$(arg enable_control)"/>
+    <arg name="bridge_odom_timeout_s" value="0.3"/>
+    <arg name="bridge_cloud_timeout_s" value="0.6"/>
+    <arg name="cloud_topic" value="$(arg cloud_topic)"/>
+    <arg name="cloud_input_type" value="$(arg cloud_input_type)"/>
+    <arg name="point_stride" value="$(arg point_stride)"/>
+    <arg name="odom_topic" value="$(arg odom_topic)"/>
+    <arg name="sensor_frame" value="$(arg sensor_frame)"/>
+    <arg name="sensor_offset" value="$(arg sensor_offset)"/>
+    <arg name="sensor_rotation_deg" value="$(arg sensor_rotation_deg)"/>
+  </include>
+  <param name="/uav1/omnirisk/omnirisk/settings/upstream_lidar_planning" value="true"/>
+  <group if="$(eval arg('flight_mode') == 'dodge')">
+    <param name="/uav1/omnirisk/omnirisk/settings/center_distance_threat" value="true"/>
+    <param name="/uav1/omnirisk/omnirisk/settings/threat_radius" value="5.0"/>
+  </group>
+</launch>

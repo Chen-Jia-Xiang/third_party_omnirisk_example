@@ -1,0 +1,17 @@
+<launch>
+  <arg name="flight_mode" default="nav"/>
+  <arg name="python_executable" default="python3"/><arg name="require_cuda" default="true"/>
+  <arg name="weight_path" default="$(find sunray_omnirisk_example)/models/checkpoints/run_1/epoch60.pth"/>
+  <param name="use_sim_time" value="true"/>
+  <group ns="uav1/omnirisk">
+    <rosparam file="$(find sunray_omnirisk_example)/config/detector.yaml"/>
+    <node pkg="sunray_omnirisk_example" type="policy_node.py" launch-prefix="&quot;$(arg python_executable)&quot;" name="omnirisk" args="--weight_path &quot;$(arg weight_path)&quot; --flight_mode $(arg flight_mode)" output="screen">
+      <rosparam file="$(find sunray_omnirisk_example)/config/policy.yaml"/>
+      <param name="settings/flight_mode" value="$(arg flight_mode)"/>
+      <param name="settings/hover_test" value="$(eval arg('flight_mode') == 'dodge')"/>
+      <param name="require_cuda" value="$(arg require_cuda)"/>
+      <param name="settings/goal_topic" value="/uav1/omnirisk/goal"/>
+      <param name="settings/ctrl_topic" value="/uav1/omnirisk/replay_reference"/>
+    </node>
+  </group>
+</launch>

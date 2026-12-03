@@ -1,0 +1,21 @@
+# Simulation-only settings. Hardware retains its separately validated profile.
+omnirisk:
+  settings:
+    # Predict closest approach to both aircraft and home; a passed ball no
+    # longer keeps the aircraft dodging merely because it is within 6 metres.
+    # Bridge short track gaps, then return with a bounded quintic.
+    dodge_return_home: true
+    predictive_hover_threat: true
+    hover_braking_fallback: true
+    bounded_hover_dodge: true
+    smooth_hover_reference: true
+    dodge_hold_after: 0.3
+    # At 20 Hz replanning / 100 Hz control, repeating the first sample loses
+    # one 10 ms trajectory step on every new plan.
+    repeat_first_trajectory_sample: false
+  algorithm:
+    runtime_modes:
+      cruise: {velocity: 4.0, radio_range: 4.0, fusion_lambda: 0.0}
+      # Match traj_opt.yaml training geometry: vmax=6, amax=6, range=5,
+      # duration=2*5/6 s. These are candidate scales, not a commanded speed.
+      dodge: {velocity: 6.0, radio_range: 5.0, fusion_lambda: 10.0}

@@ -1,0 +1,4 @@
+<launch>
+  <node pkg="sunray_omnirisk_example" type="control_bridge.py" name="control_bridge" ns="uav1/omnirisk"/>
+  <test pkg="sunray_omnirisk_example" type="test_control_bridge.py" test-name="control_bridge_test" time-limit="25"/>
+</launch>

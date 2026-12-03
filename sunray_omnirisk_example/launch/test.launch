@@ -1,0 +1,19 @@
+<launch>
+  <!-- Interactive local/ssh -t terminal required. Preloads perception/policy; no automatic arming/takeoff/control takeover. -->
+  <!-- Continuous dodge settings and complete capture when logging is selected. -->
+  <arg name="continuous_dodge" default="true"/>
+  <arg name="takeoff_height" default="0.9"/>
+  <arg name="takeoff_speed" default="0.4"/>
+  <arg name="land_speed" default="0.3"/>
+  <!-- Empty means repository profiles/hardware.local.yaml. -->
+  <arg name="profile" default=""/>
+  <arg name="ball_mocap_topic" default=""/>
+  <node pkg="sunray_omnirisk_example" type="test_console.py" name="omnirisk_test_console" output="screen" required="true">
+    <param name="continuous_dodge" value="$(arg continuous_dodge)"/>
+    <param name="takeoff_height" value="$(arg takeoff_height)"/>
+    <param name="takeoff_speed" value="$(arg takeoff_speed)"/>
+    <param name="land_speed" value="$(arg land_speed)"/>
+    <param name="ball_mocap_topic" type="str" value="$(arg ball_mocap_topic)"/>
+    <param if="$(eval arg('profile') != '')" name="profile" value="$(arg profile)"/>
+  </node>
+</launch>

@@ -1,0 +1,47 @@
+<launch>
+  <arg name="runtime_overrides" default=""/>
+  <arg name="detector_config" default="$(find sunray_omnirisk_example)/config/detector.yaml"/>
+  <arg name="use_tensorrt" default="0"/>
+  <arg name="enable_control" default="true"/>
+  <arg name="bridge_odom_timeout_s" default="0.25"/>
+  <arg name="bridge_cloud_timeout_s" default="0.5"/>
+  <arg name="cloud_input_type" default="pointcloud2"/>
+  <arg name="sensor_frame" default="uav1/sensor"/>
+  <arg name="sensor_offset" default="[0, 0, 0]"/>
+  <arg name="sensor_rotation_deg" default="[0, 0, 0]"/>
+  <arg name="flight_mode" default="nav"/>
+  <arg name="point_stride" default="2"/>
+  <arg name="python_executable" default="python3"/>
+  <arg name="cloud_topic" default="/uav1/omnirisk/input/cloud"/>
+  <arg name="odom_topic" default="/uav1/sunray/localization/local_odom_measured"/>
+  <arg name="require_cuda" default="true"/>
+  <arg name="weight_path" default="$(find sunray_omnirisk_example)/models/checkpoints/run_1/epoch60.pth"/>
+  <group ns="uav1/omnirisk">
+    <node pkg="sunray_omnirisk_example" type="cloud_registration.py" name="cloud_registration" required="true" output="screen">
+      <param name="sensor_frame" value="$(arg sensor_frame)"/>
+      <param name="input_type" value="$(arg cloud_input_type)"/>
+      <rosparam param="sensor_offset" subst_value="true">$(arg sensor_offset)</rosparam>
+      <rosparam param="sensor_rotation_deg" subst_value="true">$(arg sensor_rotation_deg)</rosparam>
+      <param name="point_stride" value="$(arg point_stride)"/>
+      <remap from="input/cloud" to="$(arg cloud_topic)"/>
+      <remap from="input/odom" to="$(arg odom_topic)"/>
+    </node>
+    <node pkg="topic_tools" type="relay" name="odom_interface" args="$(arg odom_topic) input/odom" required="true"/>
+    <rosparam file="$(arg detector_config)"/>
+    <node pkg="m_detector" type="dynfilter" name="dynfilter" required="true" output="screen">
+      <remap from="/m_detector/std_points" to="perception/static_cloud"/>
+      <remap from="/m_detector/confirmed_tracks" to="perception/tracks"/>
+    </node>
+    <node pkg="sunray_omnirisk_example" type="policy_node.py" launch-prefix="&quot;$(arg python_executable)&quot;" name="omnirisk" args="--weight_path &quot;$(arg weight_path)&quot; --flight_mode $(arg flight_mode) --use_tensorrt $(arg use_tensorrt)" required="true" output="screen">
+      <rosparam file="$(find sunray_omnirisk_example)/config/policy.yaml"/>
+      <param name="settings/flight_mode" value="$(arg flight_mode)"/>
+      <param name="settings/hover_test" value="$(eval arg('flight_mode') == 'dodge')"/>
+      <param name="require_cuda" value="$(arg require_cuda)"/>
+    </node>
+    <node if="$(arg enable_control)" pkg="sunray_omnirisk_example" type="control_bridge.py" name="control_bridge" required="true" output="screen">
+      <param name="odom_timeout_s" type="double" value="$(arg bridge_odom_timeout_s)"/>
+      <param name="cloud_timeout_s" type="double" value="$(arg bridge_cloud_timeout_s)"/>
+    </node>
+    <rosparam if="$(eval arg('runtime_overrides') != '')" file="$(arg runtime_overrides)"/>
+  </group>
+</launch>

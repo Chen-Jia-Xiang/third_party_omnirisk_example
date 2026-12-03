@@ -1,0 +1,34 @@
+settings:
+  goal_yaw_rate: 0.6             # rad/s, shortest-angle navigation heading slew
+  goal_yaw_tolerance: 0.0872665  # rad, 5 degrees measured arrival tolerance
+  goal_yaw_position_radius: 0.3 # m, external navigation goal arrival tolerance cap
+  flight_mode: nav
+  auto_takeoff: false
+  hover_height: 2.0
+  goal:
+  - 0
+  - 0
+  - 2
+  odom_topic: /uav1/omnirisk/input/odom
+  lidar_topic: /uav1/omnirisk/perception/cloud_registered
+  static_topic: /uav1/omnirisk/perception/static_cloud
+  tracks_topic: /uav1/omnirisk/perception/tracks
+  ctrl_topic: /uav1/omnirisk/reference
+  goal_topic: /uav1/omnirisk/policy_goal
+  lidar_points_in_world_frame: true
+  track_ballistic_model: true
+  track_gravity_world:
+  - 0
+  - 0
+  - -9.81
+  static_input_mode: pointcloud
+  frame_id: uav1/sunray_local
+  static_range_frame_id: uav1/sunray_local
+  control_dt: 0.01
+  max_velocity: 6.0
+  max_acceleration: 6.0
+  visualize: true
+  visualization_max_rate_hz: 5.0
+  virtual_ceiling_enable: false
+  virtual_ceiling_z: 5.0
+  static_fallback_tolerance: 0.06

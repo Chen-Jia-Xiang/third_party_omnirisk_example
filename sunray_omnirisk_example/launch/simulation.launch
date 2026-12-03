@@ -1,0 +1,53 @@
+<launch>
+  <arg name="throw_count" default="8"/>
+  <arg name="throw_interval" default="5.0"/>
+  <arg name="throw_distance" default="3.5"/>
+  <arg name="point_stride" default="2"/>
+  <arg name="flight_mode" default="nav"/>
+  <arg name="python_executable" default="python3"/>
+  <arg name="scenario" default="crossing"/>
+  <arg name="seed" default="1"/>
+  <arg name="speed" default="1.0"/>
+  <arg name="require_cuda" default="true"/>
+  <arg name="mocap_delay" default="0.0"/>
+  <arg name="mocap_noise" default="0.0"/>
+  <arg name="mocap_dropout" default="0.0"/>
+  <arg name="auto_takeoff" default="true"/>
+  <arg name="rviz" default="false"/>
+  <!-- Reuse the platform vehicle mesh and measured localization display. -->
+  <include if="$(arg rviz)" file="$(find sunray_visualization)/launch/sunray_visualization_sim.launch">
+    <arg name="uav_num" value="1"/>
+    <arg name="ugv_num" value="0"/>
+    <arg name="enable_rviz" value="false"/>
+    <arg name="frame_id" value="uav1/sunray_local"/>
+    <arg name="publish_hz" value="5.0"/>
+    <arg name="show_world" value="false"/>
+    <arg name="show_planner_trajectory" value="false"/>
+    <arg name="show_planner_task" value="false"/>
+  </include>
+  <arg name="weight_path" default="$(find sunray_omnirisk_example)/models/checkpoints/run_1/epoch60.pth"/>
+  <arg name="lidar_config" default="$(find sunray_omnirisk_example)/config/lidar.yaml"/>
+  <include file="$(find sunray_system)/launch/sunray_system.launch">
+    <arg name="simulation_mode" value="true"/>
+    <arg name="simulation_profile_path" value="$(find sunray_omnirisk_example)/config/profile.yaml"/>
+  </include>
+  <node pkg="sunray_omnirisk_example" type="task.py" name="omnirisk_simulation_task" output="screen" required="true">
+    <param name="python_executable" value="$(arg python_executable)"/>
+    <param name="point_stride" value="$(arg point_stride)"/>
+    <param name="flight_mode" value="$(arg flight_mode)"/>
+    <param name="throw_count" value="$(arg throw_count)"/>
+    <param name="throw_interval" value="$(arg throw_interval)"/>
+    <param name="throw_distance" value="$(arg throw_distance)"/>
+    <param name="scenario" value="$(arg scenario)"/>
+    <param name="seed" value="$(arg seed)"/>
+    <param name="speed" value="$(arg speed)"/>
+    <param name="require_cuda" value="$(arg require_cuda)"/>
+    <param name="mocap_delay" value="$(arg mocap_delay)"/>
+    <param name="mocap_noise" value="$(arg mocap_noise)"/>
+    <param name="mocap_dropout" value="$(arg mocap_dropout)"/>
+    <param name="auto_takeoff" value="$(arg auto_takeoff)"/>
+    <param name="weight_path" value="$(arg weight_path)"/>
+    <param name="lidar_config" value="$(arg lidar_config)"/>
+  </node>
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="omnirisk_rviz" args="-d $(find sunray_omnirisk_example)/config/omnirisk.rviz"/>
+</launch>

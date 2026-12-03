@@ -1,0 +1,8 @@
+{
+  "upstream_commit": "1af2f9a",
+  "checkpoint": {
+    "path": "models/checkpoints/run_1/epoch60.pth",
+    "sha256": "013a517db96384e7bd2da8face1be1fb0db756fef6c57548d750082936597b2d",
+    "url": "https://github.com/VANdexj/OmniRisk/releases/download/v1.0/omnirisk_epoch60.pth"
+  }
+}

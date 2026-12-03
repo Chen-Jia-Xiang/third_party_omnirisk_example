@@ -1,0 +1,12 @@
+airframe_type: omnirisk_simulation
+airframe_display_name: OmniRisk 单机仿真
+param_modules: [sunray_uav_control]
+features:
+  - sunray_sim:
+      auto_start: false
+  - localization_fusion_uav_sim:
+      auto_start: false
+  - uav_control_sim:
+      auto_start: false
+  - sunray_visualization_sim:
+      auto_start: false

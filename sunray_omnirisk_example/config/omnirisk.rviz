@@ -1,0 +1,54 @@
+Visualization Manager:
+  Displays:
+  - Class: rviz/MarkerArray
+    Enabled: true
+    Marker Topic: /uav1/sunray/visualization/markers
+    Name: Sunray UAV model
+    Queue Size: 1
+  - Class: rviz/Grid
+    Enabled: true
+    Name: Grid
+  - Class: rviz/PointCloud2
+    Enabled: true
+    Name: Registered cloud
+    Queue Size: 1
+    Size (m): 0.04
+    Style: Points
+    Topic: /uav1/omnirisk/perception/cloud_registered
+  - Class: rviz/PointCloud2
+    Enabled: true
+    Name: Static background
+    Queue Size: 1
+    Size (m): 0.04
+    Style: Points
+    Topic: /uav1/omnirisk/perception/static_cloud
+  - Class: rviz/PointCloud2
+    Enabled: true
+    Name: Selected trajectory
+    Queue Size: 1
+    Size (m): 0.04
+    Style: Points
+    Topic: /omnirisk/best_traj_visual
+  - Class: rviz/PointCloud2
+    Enabled: true
+    Name: Candidates
+    Queue Size: 1
+    Size (m): 0.04
+    Style: Points
+    Topic: /omnirisk/lattice_trajs_visual
+  - Class: rviz/MarkerArray
+    Enabled: true
+    Marker Topic: /uav1/omnirisk/scene_markers
+    Name: Scenario obstacles
+  - Class: rviz/Odometry
+    Enabled: false
+    Keep: 1
+    Name: Actual pose
+    Topic: /uav1/omnirisk/input/odom
+  Global Options:
+    Fixed Frame: uav1/sunray_local
+  Tools:
+  - Class: rviz/Interact
+  - Class: rviz/MoveCamera
+  - Class: rviz/SetGoal
+    Topic: /uav1/omnirisk/goal

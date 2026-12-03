@@ -1,0 +1,4 @@
+airframe_type: omnirisk_simulation
+airframe_display_name: OmniRisk MID360 + mocap simulation
+param_modules: [sunray_uav_control]
+features: []

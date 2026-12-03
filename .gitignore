@@ -1,0 +1,8 @@
+/logs/
+/.cache/
+/.venv-omnirisk/
+__pycache__/
+*.pyc
+/.aws/
+/.codex/
+/.agents/

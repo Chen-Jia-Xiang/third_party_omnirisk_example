@@ -1,0 +1,5 @@
+localization_list:
+  MOCAP:
+    localization_id: 1
+    odometry_topic: "${agent_key}/sunray/odometry_measured"
+    timeout_s: 0.15

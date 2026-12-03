@@ -1,0 +1,16 @@
+# Copy to profiles/hardware.local.yaml and fill actual calibrated values.
+# Never mark calibrated merely to bypass the launch check.
+extrinsics_calibrated: true
+launch:
+  # p_body = R_xyz(sensor_rotation_deg) * p_livox_frame_level + sensor_offset
+  # Body must match measured odometry, including uav1 -> body calibration.
+  sensor_offset: [0.15, 0, 0]         # [x, y, z], metres
+  sensor_rotation_deg: [0, 0, 0]      # [roll, pitch, yaw], degrees
+  sensor_frame: livox_frame_level
+  cloud_topic: /uav1/livox/lidar_aligned
+  cloud_input_type: livox
+  odom_topic: /uav1/sunray/localization/local_odom_measured
+  point_stride: 2
+  use_tensorrt: 1
+  flight_mode: dodge
+  enable_control: false

@@ -1,0 +1,30 @@
+mid360_model:
+  sensor_frame_id: ''
+  sensor_offset_x: 0.0
+  sensor_offset_y: 0.0
+  sensor_offset_z: 0.0
+  sensor_roll: 0.0
+  sensor_pitch: 0.0
+  sensor_yaw: 0.0
+  sensing_horizon: 20.0
+  sensing_rate: 20.0
+  stamp_from_odom: true
+  polar_resolution: 0.5
+  yaw_fov: 360.0
+  vertical_fov: 59.0
+  min_raylength: 0.4
+  free_cloud:
+    enable: false
+    angular_resolution_deg: 2.5
+    blocker_radius: 0.15
+  collision_check:
+    enable: true
+    radius: 0.2
+    z_filter_enable: true
+    z_margin: 0.0
+  scene_obstacle:
+    enable: true
+    topic: /sunray_sim/scene_obstacle_cloud
+    timeout_sec: 1.0
+  elevation_min_deg: -7.0
+  elevation_max_deg: 52.0

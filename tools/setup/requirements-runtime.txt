@@ -1,0 +1,10 @@
+# Desktop Python 3.8 runtime only. ROS Python modules come from /opt/ros/noetic.
+numpy==1.24.4
+scipy==1.10.1
+PyYAML==6.0.2
+opencv-python==4.11.0.86
+# Install the CUDA build separately, matching your desktop driver:
+# pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cu121
+
+# Process-tree cleanup for ROS nodes that create independent sessions.
+psutil>=5.5.1,<8

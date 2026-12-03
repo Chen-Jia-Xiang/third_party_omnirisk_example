@@ -1,0 +1,37 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz/Grid
+      Enabled: true
+      Name: Grid
+      Plane: XY
+      Cell Size: 1
+    - Class: rviz/PointCloud2
+      Enabled: true
+      Name: MID360 local cloud
+      Topic: /uav1/livox/lidar_pointcloud
+      Queue Size: 2
+      Style: Points
+      Size (Pixels): 2
+      Size (m): 0.03
+      Color Transformer: FlatColor
+      Color: 100; 220; 255
+      Position Transformer: XYZ
+      Decay Time: 0.2
+  Global Options:
+    Fixed Frame: livox_frame_level
+    Background Color: 30; 30; 30
+    Frame Rate: 20
+  Tools:
+    - Class: rviz/Interact
+    - Class: rviz/MoveCamera
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 10
+      Pitch: 0.5
+      Yaw: 0.8
+      Target Frame: <Fixed Frame>
